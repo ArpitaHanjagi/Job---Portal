@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@layer nase{
+    html{
+        scroll-behavior: smooth;
+    }
+}
+
+::-webkit-scrollbar{
+    display:none
+}
+
+.rich-text {
+  color: #333333;
+  font-size: 15px;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.rich-text p {
+  margin: 0 0 16px;
+}
+
+.rich-text h1,
+.rich-text h2,
+.rich-text h3,
+.rich-text h4 {
+  margin: 20px 0 12px;
+  color: #252525;
+  line-height: 1.25;
+}
+
+.rich-text h1 { font-size: 36px; font-weight: 800; }
+.rich-text h2 { font-size: 22px; font-weight: 700; }
+.rich-text h3 { font-size: 18px; font-weight: 600; }
+.rich-text h4 { font-size: 16px; font-weight: 500; }
+
+.rich-text ol,
+.rich-text ul {
+  margin: 0 0 16px 20px;
+  padding: 0;
+}
+
+.rich-text li {
+  margin-bottom: 8px;
+}
+
+.rich-text img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 12px 0;
+}
