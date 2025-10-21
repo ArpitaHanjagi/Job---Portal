@@ -6,6 +6,10 @@ import JobCard from './JobCard'
 
 const JobListing = () => {
   const { isSearched = false, searchFilter = { title: '', location: '' }, setSearchFilter = () => {}, Jobs = [] } = useContext(AppContext) || {}
+  
+  console.log('JobListing - Jobs from context:', Jobs)
+  console.log('JobListing - Jobs length:', Jobs.length)
+  
   const [showFilter, setShowFilter] = useState(true)
   const [currentPage, setCurrentPage] = useState(1)
   const [selectedCategories, setSelectedCategories] = useState([])
@@ -21,6 +25,8 @@ const JobListing = () => {
   }
 
   useEffect(() => {
+    console.log('JobListing - useEffect triggered with Jobs:', Jobs.length)
+    
     const matchesCategory = job => selectedCategories.length === 0 || selectedCategories.includes(job.category)
     const matchesLocation = job => selectedLocations.length === 0 || selectedLocations.includes(job.location)
     const matchesTitle = job => searchFilter.title === "" || job.title.toLowerCase().includes(searchFilter.title.toLowerCase())
@@ -29,6 +35,8 @@ const JobListing = () => {
     const newFilteredJobs = Jobs.slice().reverse().filter(
       job => matchesCategory(job) && matchesLocation(job) && matchesTitle(job) && matchesSearchLocation(job)
     )
+    
+    console.log('JobListing - Filtered jobs:', newFilteredJobs.length)
     setFilteredJobs(newFilteredJobs)
     setCurrentPage(1)
   }, [Jobs, selectedCategories, selectedLocations, searchFilter])

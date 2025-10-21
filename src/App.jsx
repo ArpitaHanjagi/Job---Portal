@@ -11,24 +11,30 @@ import Dashboard from './pages/Dashboard' // <--- CORRECTED: Uncommented the imp
 import AddJob from './pages/AddJob';
 import ManageJobs from './pages/ManageJobs'
 import 'quill/dist/quill.snow.css';
+import { ToastContainer } from 'react-toastify';
 
 export default function App() {
-  const {showRecruiterLogin}=useContext(AppContext)
+  const {showRecruiterLogin, companyToken
+  }=useContext(AppContext)
   return (
     <>
     {showRecruiterLogin && <RecruiterLogin/>}
-    <Routes>
+    <ToastContainer/>
+      <Routes>
       <Route path='/' element={<Home/>}/>
       <Route path='/apply-job/:id' element={<ApplyJob/>}/>
       <Route path='/applications' element={<Applications/>}/>
       
       {/* Parent Route */}
       <Route path='/dashboard' element={<Dashboard/>}>
-        
-        {/* CORRECTED: Nested paths are now relative (NO leading '/') */}
+        {companyToken ?<>
         <Route path='add-job' element={<AddJob/>}/>
         <Route path='manage-jobs' element={<ManageJobs/>}/> 
         <Route path='view-applications' element={<ViewApplications/>}/>
+        </>:
+        null}
+        {/* CORRECTED: Nested paths are now relative (NO leading '/') */}
+        
       </Route>
       
     </Routes>

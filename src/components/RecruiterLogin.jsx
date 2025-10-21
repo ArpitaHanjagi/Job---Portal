@@ -2,10 +2,13 @@ import React, { useContext, useEffect } from "react";
 import { useState } from "react";
 import { assets } from "../assets/assets";
 import { AppContext } from "../context/AppContext";
-// import { useContext } from "react";
 import axios from "axios";
+import {useNavigate} from 'react-router-dom'
+import { toast } from "react-toastify";
 
 const RecruiterLogin = () => {
+    const navigate=useNavigate()
+
     const [state,setState]=useState('Login')
     const [name,setName]=useState('')
     const [password,setPassword]=useState('')
@@ -13,31 +16,74 @@ const RecruiterLogin = () => {
 
     const [image,setImage]=useState(false)
     const [isTextDataSubmitted,setIsTextDataSubmitted]=useState(false)
-    const {setShowRecruiterLogin, backendUrl}=useContext(AppContext)
+    const {setShowRecruiterLogin, backendUrl, setCompanyToken, setCompanyData}=useContext(AppContext)
 
+ // ...existing code...
     const onSumbmitHandler=async(e)=>{
         e.preventDefault();
 
         if(state==='Sign Up' && !isTextDataSubmitted){
-            setIsTextDataSubmitted(true)
-            return;
+           return setIsTextDataSubmitted(true)
         }
         
         try {
             if (state==='Login') {
-                const {data}=await axios.post(backendUrl+"/api/company/login",
-                    {email,password})
+                const response = await axios.post(backendUrl+"/api/company/login", {email, password})
+                
+                console.log('Login response:', response) // debug full response
+                const data = response.data
+                
+                console.log('Login data:', data) // debug parsed data
                     
-                if(data.success){
-                    console.log(data);
+                if(data && data.success){
+               setCompanyData(data.company)
+                    setCompanyToken(data.token)
+                    localStorage.setItem('companyToken',data.token)
+                    setShowRecruiterLogin(false)
+                    navigate('/dashboard')
+                } 
+                else{
+                    toast.error(data?.message || 'Login failed')
+                }
+            } else {
+                // Sign Up
+                console.log('Signup attempt with:', {name, email, password: password ? '***' : 'missing', image: image ? 'YES' : 'NO'})
+                
+                const formData = new FormData()
+                formData.append('name', name)
+                formData.append('email', email)
+                formData.append('password', password)
+                formData.append('image', image)
+
+                console.log('FormData contents:')
+                for (let pair of formData.entries()) {
+                    console.log(pair[0], pair[1])
                 }
 
+                const response = await axios.post(backendUrl + "/api/company/register", formData)
+                const data = response.data
+                
+                console.log('Signup response:', response)
+                console.log('Signup data:', data)
+                
+                if(data && data.success){
+                    setCompanyData(data.company)
+                    setCompanyToken(data.token)
+                    localStorage.setItem('companyToken', data.token)
+                    setShowRecruiterLogin(false)
+                    navigate('/dashboard')
+                } else {
+                    toast.error(data?.message || 'Registration failed')
+                }
             }
         } catch (error) {
-            
+            console.error('Auth error:', error)
+            console.error('Error response:', error.response) // debug error response
+            toast.error(error.response?.data?.message || error.message || 'Something went wrong')
         }
         
     }
+// ...existing code...
 
     useEffect(()=>{
         document.body.style.overflow='hidden'
@@ -58,7 +104,7 @@ const RecruiterLogin = () => {
                         <img className="w-16 rounded-full"src={image ? URL.createObjectURL(image) :assets.upload_area} alt="" />
                         <input onChange={e=>setImage(e.target.files[0])} type="file"  id='image'hidden/>
                     </label>
-                    <p>Upload Comapany <br/> logo</p>
+                    <p>Upload Company <br/> logo</p>
                 </div>
                 </>
                 :  <>
