@@ -29,11 +29,7 @@ const RecruiterLogin = () => {
         try {
             if (state==='Login') {
                 const response = await axios.post(backendUrl+"/api/company/login", {email, password})
-                
-                console.log('Login response:', response) // debug full response
                 const data = response.data
-                
-                console.log('Login data:', data) // debug parsed data
                     
                 if(data && data.success){
                setCompanyData(data.company)
@@ -47,24 +43,14 @@ const RecruiterLogin = () => {
                 }
             } else {
                 // Sign Up
-                console.log('Signup attempt with:', {name, email, password: password ? '***' : 'missing', image: image ? 'YES' : 'NO'})
-                
                 const formData = new FormData()
                 formData.append('name', name)
                 formData.append('email', email)
                 formData.append('password', password)
                 formData.append('image', image)
 
-                console.log('FormData contents:')
-                for (let pair of formData.entries()) {
-                    console.log(pair[0], pair[1])
-                }
-
                 const response = await axios.post(backendUrl + "/api/company/register", formData)
                 const data = response.data
-                
-                console.log('Signup response:', response)
-                console.log('Signup data:', data)
                 
                 if(data && data.success){
                     setCompanyData(data.company)

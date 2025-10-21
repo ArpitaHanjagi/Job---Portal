@@ -58,10 +58,7 @@ export const AppContextProvider = (props) => {
       }
     } catch (error) {
       console.error('AppContext - Error fetching company data:', error)
-        toast.error(error.response.data?.message || error.message)
-      } else {
-        toast.error(error.message)
-      }
+      toast.error(error.response?.data?.message || error.message)
       setCompanyData(null)
     }
   }
